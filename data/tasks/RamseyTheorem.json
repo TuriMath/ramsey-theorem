@@ -1,0 +1,14 @@
+{
+  "slug": "RamseyTheorem",
+  "issue": "TuriMath/ramsey-theorem#1",
+  "tier": 2,
+  "source": "Wikipedia, Ramsey's theorem (multicolour paragraph); Freek 100 item 31",
+  "statement_provenance": "blind-double",
+  "verdict": "proved",
+  "attempts": {"formalize_rounds": 1, "equiv": 1, "prove": 1},
+  "mathlib_lemmas": ["Finset.card_eq_sum_card_fiberwise", "Finset.sum_lt_sum_of_nonempty", "Finset.sum_lt_sum", "Finset.card_insert_of_notMem", "Finset.card_erase_of_mem", "Nat.strong_induction_on"],
+  "calibration": false,
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "notes": "Proved from scratch (no Mathlib Ramsey exists): strong induction on the sum of the n_i, R(n) = 1 + sum_i R(n - e_i), neighbourhood pigeonhole over the c colours. Works for any c including 0 and any n_i including 0/1. Final step transports the Fin R / Sym2-edge colouring to a symmetric function on ordered pairs."
+}
