@@ -25,7 +25,7 @@ Line-by-line mapping:
 Edge cases (decided, not excluded):
 * `n i = 0`: the empty set is a complete subgraph of order 0, so that colour wins trivially.
 * `n i = 1`: a single vertex, all of whose (zero) edges have colour `i`; needs `R ≥ 1`.
-* `c = 0`: no colour can win, so `R` must admit no colouring at all: `R = 2` (one edge, no colours)
+* `c = 0`: no colour can win, so `R` must allow no colouring at all: `R = 2` (one edge, no colours)
   works. This matches the source: a graph with an edge cannot be coloured with 0 colours.
 -/
 
@@ -85,7 +85,7 @@ example : ¬ ∀ col : Edge 0 → Fin 1,
     ∃ i : Fin 1, ∃ S : Finset (Fin 0), S.card = ![1] i ∧ MonoClique col i S := by
   decide
 
-/-- Edge case c = 0: K₂ has an edge and admits no colouring with 0 colours, so the c = 0
+/-- Edge case c = 0: K₂ has an edge and has no colouring with 0 colours, so the c = 0
 instance of the statement holds with `R = 2` (vacuously), as in the source. -/
 example : ∃ R : ℕ, ∀ col : Edge R → Fin 0,
     ∃ i : Fin 0, ∃ S : Finset (Fin R), S.card = (Fin.elim0 : Fin 0 → ℕ) i ∧ MonoClique col i S :=
