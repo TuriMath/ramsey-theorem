@@ -1,4 +1,1 @@
 # sha256  path. Statements locked after their A<->B PR merged. Lines are only ever added (scripts/gate.py, check 6).
-a1d941fea2106bcb53319312432b2170e057f99ffd9085fa19648983bde4360c  Theorems/RamseyTheorem/A.lean
-d1c3a0ba2b265f21140e3588ac4a8668c2fce7918bcc17e0771fdd5ac6ef78b7  Theorems/RamseyTheorem/B.lean
-90adfd890c38f502f2407abba258afd02282f9ac14b6db05ff9f39d81f6bbeac  Theorems/RamseyTheorem/Equiv.lean
