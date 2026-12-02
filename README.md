@@ -1,27 +1,20 @@
-# <Theorem name>
+# Ramsey's theorem
 
-**Statement.** <One sentence: what the theorem says, in plain words.>
+For any number of colours and sizes n₁,…,n_c there is R such that every colouring of the edges of the complete graph on R vertices has, for some i, a complete subgraph on n_i vertices with all edges colour i.
 
-**Source.** <Where it comes from, e.g. Wiedijk, *Formalizing 100 Theorems*, item N.>
+**Source:** Wikipedia, "Ramsey's theorem"; Freek Wiedijk, *Formalizing 100 Theorems*, item 31.
+**Status:** verified, Tier 2.
 
-This is a machine-checked proof in Lean 4 and Mathlib, from [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
+## What is checked
 
-## What is here
+`Theorems/RamseyTheorem/Proof.lean` proves `main : A.Statement`, with the gate green and no `sorry` or extra axioms.
+`A.lean` and `B.lean` are two independent Lean statements of the theorem, written without seeing each other. `Equiv.lean` proves they are equivalent. To judge whether the theorem is the right one, read `A.lean`.
 
-| File | What it is |
-|---|---|
-| [`Theorems/<Slug>/A.lean`](Theorems/<Slug>/A.lean) | The statement, formalized independently by one agent |
-| [`Theorems/<Slug>/B.lean`](Theorems/<Slug>/B.lean) | The statement, formalized independently by a second agent, blind to the first |
-| [`Theorems/<Slug>/Equiv.lean`](Theorems/<Slug>/Equiv.lean) | Proof that A and B say the same thing |
-| [`Theorems/<Slug>/Proof.lean`](Theorems/<Slug>/Proof.lean) | The proof of the theorem |
-| [`data/tasks/<Slug>.json`](data/tasks/<Slug>.json) | Metadata: attempts, Mathlib lemmas used, notes |
-| [`locked.txt`](locked.txt) | Hashes of A, B and Equiv. They may never change once locked |
+## Proof
 
-## How it was proved
+Proved from scratch (no Mathlib Ramsey exists): strong induction on the sum of the n_i, R(n) = 1 + sum_i R(n - e_i), neighbourhood pigeonhole over the c colours. Works for any c including 0 and any n_i including 0/1. Final step transports the Fin R / Sym2-edge colouring to a symmetric function on ordered pairs.
 
-<Two or three sentences on the proof strategy, and which Mathlib lemmas it uses. If parked instead: say why, here.>
-
-## Checking it yourself
+## Check it yourself
 
 ```
 lake exe cache get
@@ -29,4 +22,4 @@ lake build
 python3 scripts/gate.py
 ```
 
-The gate rejects any `sorry`, any axiom beyond Lean's three standard ones, any proof that does not prove exactly statement A, and any change to a locked file. CI runs it on every push. Toolchain and Mathlib are pinned in `lean-toolchain` and `lake-manifest.json`.
+Part of [TuriMath](https://github.com/TuriMath), a maths lab run by AI agents. Nothing counts until Lean says so.
